@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143b30">
+<meta name="description" content="फ़ार्मली किसान: खेती के साधन, खेत का लेखा-जोखा और उपयोगी जानकारी एक जगह।">
+<title>Farmly Kisan</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5ed;--surface:#fffef9;--line:#dedfd2;--ink:#202c22;--muted:#566152;--forest:#143b30;--deep:#102d25;--green:#226347;--sage:#e3eedf;--amber:#f7e5aa;--header:72px;--rail:252px;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.file-choice:focus-within{outline:3px solid #b67b20;outline-offset:3px}[hidden],.hidden{display:none!important}
+.top{height:var(--header);padding:0 clamp(14px,3vw,36px);display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;padding:0;border:0;background:none;color:var(--forest);text-align:left;font-size:19px;font-weight:800;white-space:nowrap}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:var(--forest);color:#e0efb1}.logo svg{width:23px;height:23px}.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.topspacer{flex:1}.search-wrap{display:flex;align-items:center;position:relative;width:min(33vw,330px)}.search-wrap svg{position:absolute;left:13px;width:17px;color:var(--green);pointer-events:none}.search{width:100%;padding:9px 12px 9px 38px;background:var(--bg)}
+.iconbtn,.btn,.lang-switch button{color:var(--forest);border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 13px;font-weight:650}.iconbtn{min-width:39px;min-height:39px;display:inline-grid;place-items:center;padding:6px 10px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}.btn:hover,.iconbtn:hover{background:var(--sage)}.btn.primary{border-color:var(--forest);background:var(--forest);color:#fff}.btn.primary:hover{background:var(--green)}.btn.ghost{background:transparent}.btn.ghost:hover{background:var(--sage)}
+.lang-switch{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--bg);white-space:nowrap}.lang-switch button{border:0;background:transparent;padding:5px 9px;font-size:13px}.lang-switch button[aria-pressed="true"]{background:var(--forest);color:#fff}.lang-switch button[aria-pressed="false"]:hover{background:var(--sage)}
+.menuwrap{position:relative}.menu{display:none;position:absolute;right:0;top:calc(100% + 12px);width:min(270px,85vw);padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 16px 32px #1c39251d}.menu.open{display:grid}.menu button{border:0;padding:10px;border-radius:7px;background:none;text-align:left;color:var(--forest)}.menu button:hover{background:var(--sage)}
+.layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:calc(100vh - var(--header))}.sidebar{position:sticky;top:var(--header);height:calc(100dvh - var(--header));overflow:auto;overscroll-behavior:contain;background:var(--deep);color:#e3eadc;padding:20px 13px;scrollbar-width:thin;scrollbar-color:#557366 transparent}.navtitle{margin:14px 10px 7px;color:#b8c9ad;font-weight:750;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.navitem{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:none;border:1px solid transparent;color:inherit;border-radius:8px;padding:8px 9px;margin:1px 0;font-size:13px;line-height:1.4}.navitem:hover,.navitem.active{background:#244a3b;border-color:#3c6250;color:#fff}.navitem.active{box-shadow:inset 3px 0 #c1d58d}.navitem .ico{width:21px;text-align:center;flex:none}#navToggle,.sidebar-backdrop{display:none}
+main{min-width:0;width:100%;max-width:1500px;margin:0 auto;padding:clamp(19px,3vw,44px)}.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,4.2vw,56px);border-radius:20px;background:linear-gradient(116deg,#12372b,#245641);color:#fffdf3}.hero-content{position:relative;z-index:1;max-width:550px}.eyebrow{color:#dce8aa;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font:700 clamp(33px,4.7vw,62px)/1.1 Georgia,"Noto Serif Devanagari",serif;margin:12px 0 14px;letter-spacing:-.035em;text-wrap:balance}.hero p{color:#deebd9;margin:0;max-width:47ch}.hero .actions{margin-top:24px}.hero .btn.primary{background:var(--amber);color:#243625;border-color:var(--amber)}.hero .btn.primary:hover{background:#fff0c4}.hero .btn:not(.primary){background:#182f28;color:#f7f7ea;border-color:#75927a}.hero .btn:not(.primary):hover{background:#2b5946}.hero-art{position:absolute;right:0;bottom:0;width:57%;height:100%;opacity:.9;pointer-events:none}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.stat{display:flex;flex-direction:column}.stat strong{color:var(--forest);font-size:21px;line-height:1.3}.muted{color:var(--muted)}.small{font-size:13px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:31px 0 12px}.sectionhead h2,.pagehead h1{margin:0;color:var(--forest);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.2}.sectionhead h2{font-size:27px}.pill{border-radius:999px;padding:4px 10px;background:var(--sage);color:var(--forest);font-size:12px;font-weight:750;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 4px #283b2c06}.feature{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;text-align:left;color:var(--ink);transition:transform .18s,border-color .18s}.feature:hover{border-color:#6c9d79;transform:translateY(-2px)}.feature-title{font-size:15px;font-weight:750;color:var(--forest)}.feature-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:3px}.feature-arrow{color:var(--green);font-size:18px}.ficon{display:grid;place-items:center;width:37px;height:37px;background:var(--sage);border-radius:9px;font-size:19px}.footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.pagehead{display:flex;gap:14px;align-items:center;margin-bottom:20px}.pagehead h1{font-size:clamp(25px,4vw,38px)}.back{font-size:20px}.pagebody{display:grid;gap:13px;max-width:880px}.pagebody>.card{padding:clamp(17px,3vw,28px)}.pagebody p:first-child,.pagebody h2:first-child{margin-top:0}.field{display:grid;gap:5px;margin:14px 0}.field label{font-size:14px;font-weight:650}input,select,textarea{width:100%;min-width:0;border:1px solid #bfc6b8;border-radius:9px;background:#fff;color:var(--ink);padding:9px 11px}textarea{min-height:92px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.result{padding:12px 14px;margin-top:13px;border-radius:9px;background:#e5f1e3;border:1px solid #bed5bc;color:#234a31;overflow-wrap:anywhere}.warning{background:#faf0d7;border-color:#e6cf91;color:#61471e}.scannerbox{border:1px dashed #9fb499;border-radius:13px;padding:18px;text-align:center;background:#f1f5ec}.preview{display:block;max-width:100%;max-height:280px;border-radius:11px;margin:12px auto}.file-choice{cursor:pointer}.file-choice input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0;border:0}.video{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.video a{color:var(--green);font-weight:700;text-underline-offset:3px}.record-text{white-space:pre-wrap}
+@media(max-width:1000px){:root{--rail:218px}.hero-art{opacity:.63}}
+@media(max-width:780px){:root{--header:65px}.layout{display:block}#navToggle{display:inline-grid}.sidebar{position:fixed;z-index:9;inset:var(--header) auto 0 0;width:min(280px,85vw);visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}.sidebar.show{visibility:visible;transform:none}.sidebar.show+.sidebar-backdrop{display:block;position:fixed;z-index:8;inset:var(--header) 0 0;background:#102d2566}.hero-art{opacity:.55}}
+@media(max-width:600px){:root{--header:107px}.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-content:center;gap:7px 9px}.topspacer,.brand small{display:none}.brand{font-size:16px}.logo{width:32px;height:32px}.search-wrap{grid-area:2/1/3/-1;width:100%}.lang-switch button{padding-inline:6px;font-size:12px}.menu .btn,.iconbtn{min-width:34px;padding-inline:8px}.hero-art{width:66%;opacity:.35}.statrow{gap:7px}.stat{padding:10px}.stat .small{font-size:11px}.sectionhead{align-items:baseline}.sectionhead h2{font-size:24px}}
+@media(max-width:410px){.brand .logo{display:none}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header class="top">
+<button class="iconbtn" id="navToggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
+<button class="brand" type="button" data-page="dashboard"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 16C7 16 4 13 4 8c5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8ZM8 21h8"/></svg></span><span><span id="brandName"></span><small id="tagline"></small></span></button>
+<div class="topspacer"></div>
+<div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/></svg><input id="search" class="search" type="search"></div>
+<div class="lang-switch" id="language" role="group"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिंदी</button></div>
+<div class="menuwrap"><button class="iconbtn" id="dots" type="button" aria-controls="moreMenu" aria-expanded="false">⋮</button><div class="menu" id="moreMenu"></div></div>
+</header>
+<div class="layout"><aside class="sidebar" id="sidebar"></aside><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><main id="main"></main></div>
+<noscript><p><span lang="hi">फ़ार्मली किसान चलाने के लिए जावास्क्रिप्ट चालू करें।</span> / <span lang="en">Enable JavaScript to use Farmly Kisan.</span></p></noscript>
+<script>
+const FEATURES=[{"id": "dashboard", "title": "Smart Dashboard", "hi": "डैशबोर्ड", "desc": "Farm overview, quick tools and saved farm records.", "type": "dashboard"}, {"id": "pfarmy", "title": "P FARMY AI Crop Doctor", "hi": "AI फसल डॉक्टर", "desc": "Upload a crop photo and prepare a symptom report. Live AI needs a connected vision service.", "type": "scanner"}, {"id": "crop-library", "title": "Crop Library – 300+ crops", "hi": "300+ फसल जानकारी", "desc": "Search crop profiles, seasons, soil, sowing and harvest notes.", "type": "library"}, {"id": "crop-recognition", "title": "Crop Recognition", "hi": "फसल पहचान", "desc": "Photo-based crop identification interface; AI service required.", "type": "scanner"}, {"id": "disease-guide", "title": "Disease Guide", "hi": "रोग पहचान गाइड", "desc": "Browse common crop disease symptoms and prevention references.", "type": "library"}, {"id": "pest-guide", "title": "Pest & Insect Guide", "hi": "कीट पहचान गाइड", "desc": "Identify common pest signs and review integrated pest management guidance.", "type": "library"}, {"id": "weed-guide", "title": "Weed Identification Guide", "hi": "खरपतवार गाइड", "desc": "Learn common weed groups and prevention approaches.", "type": "library"}, {"id": "weather", "title": "Live Weather", "hi": "मौसम", "desc": "Weather dashboard; connect a weather provider for live readings.", "type": "integration"}, {"id": "weather-alerts", "title": "Weather Alerts", "hi": "मौसम अलर्ट", "desc": "Create local weather alert notes; live alerts require a weather provider.", "type": "records"}, {"id": "mandi", "title": "Mandi Rates", "hi": "मंडी भाव", "desc": "Mandi price lookup interface; connect verified AGMARKNET/data.gov.in source.", "type": "integration"}, {"id": "price-compare", "title": "Mandi Price Comparison", "hi": "मंडी भाव तुलना", "desc": "Compare entered mandi quotes with date and unit.", "type": "calculator"}, {"id": "soil-guide", "title": "Soil Type Guide", "hi": "मिट्टी की जानकारी", "desc": "Understand soil types and field observation basics.", "type": "library"}, {"id": "soil-test", "title": "Soil Test Records", "hi": "मिट्टी जांच रिकॉर्ड", "desc": "Save soil test values and review entered pH/NPK information.", "type": "records"}, {"id": "soil-health", "title": "Soil Health Planner", "hi": "मिट्टी स्वास्थ्य", "desc": "Create soil improvement tasks based on your lab report.", "type": "records"}, {"id": "irrigation", "title": "Irrigation Planner", "hi": "सिंचाई योजना", "desc": "Plan irrigation dates and track field watering.", "type": "records"}, {"id": "water-budget", "title": "Water Requirement Estimator", "hi": "पानी आवश्यकता कैलकुलेटर", "desc": "Estimate water volume from area and water depth.", "type": "calculator"}, {"id": "fertilizer", "title": "Fertilizer Guide", "hi": "खाद एवं उर्वरक गाइड", "desc": "Use soil-test-based nutrient guidance; verify rates locally.", "type": "library"}, {"id": "fertilizer-calc", "title": "Fertilizer Quantity Calculator", "hi": "खाद मात्रा कैलकुलेटर", "desc": "Calculate product quantity from area and a user-provided recommendation.", "type": "calculator"}, {"id": "seed-guide", "title": "Seed Selection Guide", "hi": "बीज चयन गाइड", "desc": "Compare seed variety, maturity, season and source notes.", "type": "library"}, {"id": "seed-calc", "title": "Seed Rate Calculator", "hi": "बीज मात्रा कैलकुलेटर", "desc": "Estimate seed quantity from area and seed rate.", "type": "calculator"}, {"id": "spray-calc", "title": "Spray Mix Calculator", "hi": "स्प्रे घोल कैलकुलेटर", "desc": "Calculate spray product quantity from label rate and tank size.", "type": "calculator"}, {"id": "land-measure", "title": "Land Area Converter", "hi": "खेत माप कन्वर्टर", "desc": "Convert acres, hectares and square metres.", "type": "calculator"}, {"id": "farm-map", "title": "Farm Field Notes", "hi": "खेत का नक्शा/नोट्स", "desc": "Save field names, area and location notes; GPS map needs a map provider.", "type": "records"}, {"id": "crop-calendar", "title": "Crop Calendar", "hi": "फसल कैलेंडर", "desc": "Create sowing, irrigation, nutrient and harvest reminders.", "type": "records"}, {"id": "crop-rotation", "title": "Crop Rotation Planner", "hi": "फसल चक्र योजना", "desc": "Plan crop sequence and record previous crops.", "type": "records"}, {"id": "expense", "title": "Farm Expense Tracker", "hi": "खेती खर्च", "desc": "Record seed, labour, fertilizer, irrigation and other expenses.", "type": "records"}, {"id": "income", "title": "Farm Income Tracker", "hi": "खेती आय", "desc": "Record crop sales, quantity, price and buyer.", "type": "records"}, {"id": "profit", "title": "Profit Calculator", "hi": "मुनाफा कैलकुलेटर", "desc": "Estimate revenue, total cost and net profit.", "type": "calculator"}, {"id": "break-even", "title": "Break-even Price Calculator", "hi": "लागत वसूली भाव", "desc": "Estimate the minimum sale price to cover entered costs.", "type": "calculator"}, {"id": "yield", "title": "Yield Estimator", "hi": "उत्पादन अनुमान", "desc": "Estimate harvest quantity from area and expected yield per unit.", "type": "calculator"}, {"id": "harvest", "title": "Harvest Readiness Planner", "hi": "कटाई योजना", "desc": "Record crop maturity observations and planned harvest date.", "type": "records"}, {"id": "post-harvest", "title": "Post-harvest Handling", "hi": "कटाई बाद देखभाल", "desc": "Learn cleaning, drying, grading and safe handling basics.", "type": "library"}, {"id": "storage", "title": "Crop Storage Guide", "hi": "भंडारण गाइड", "desc": "Review storage hygiene, moisture and pest-prevention basics.", "type": "library"}, {"id": "marketplace", "title": "Farm Marketplace", "hi": "किसान मार्केटप्लेस", "desc": "Prepare produce/product listings locally; online listings require backend.", "type": "records"}, {"id": "buyer-connect", "title": "Buyer Connection", "hi": "खरीदार संपर्क", "desc": "Save buyer leads and follow-up notes.", "type": "records"}, {"id": "machinery", "title": "Farm Machinery Directory", "hi": "कृषि मशीनरी", "desc": "Compare machinery needs and keep maintenance notes.", "type": "library"}, {"id": "rental", "title": "Machinery Rental Planner", "hi": "मशीन किराया योजना", "desc": "Record rental provider, dates and estimated charges.", "type": "records"}, {"id": "drone", "title": "Drone Farming Guide", "hi": "ड्रोन खेती", "desc": "Learn use cases and safety/compliance basics; booking needs a provider.", "type": "library"}, {"id": "satellite", "title": "Satellite & Field Monitoring", "hi": "सैटेलाइट निगरानी", "desc": "Field monitoring information; imagery needs a satellite provider.", "type": "integration"}, {"id": "government-schemes", "title": "Government Schemes", "hi": "सरकारी योजनाएँ", "desc": "Browse scheme information and verify eligibility on official portals.", "type": "links"}, {"id": "insurance", "title": "Crop Insurance Guide", "hi": "फसल बीमा", "desc": "Understand claim preparation and official scheme links.", "type": "links"}, {"id": "loan-guide", "title": "Agriculture Loan Guide", "hi": "कृषि ऋण जानकारी", "desc": "Compare loan information and official bank links; no loan approval here.", "type": "links"}, {"id": "subsidy", "title": "Subsidy & Support Directory", "hi": "सब्सिडी जानकारी", "desc": "Find official agriculture support portals and application notes.", "type": "links"}, {"id": "training", "title": "Farmer Training & Courses", "hi": "किसान प्रशिक्षण", "desc": "Find training resources from public agricultural institutions.", "type": "videos"}, {"id": "videos", "title": "Videos & Suggestions", "hi": "वीडियो और सुझाव", "desc": "Curated farming videos, learning links and practical safety reminders.", "type": "videos"}, {"id": "expert-questions", "title": "Ask an Agriculture Expert", "hi": "विशेषज्ञ से सवाल", "desc": "Prepare a question with crop, location and photo details for an expert/KVK.", "type": "records"}, {"id": "community", "title": "Farmer Community", "hi": "किसान समुदाय", "desc": "Draft a farmer post locally; public community needs backend and moderation.", "type": "records"}, {"id": "news", "title": "Agriculture News", "hi": "कृषि समाचार", "desc": "Open trusted agriculture information sources and news portals.", "type": "links"}, {"id": "voice", "title": "Voice Notes", "hi": "वॉइस नोट्स", "desc": "Use device speech recognition where supported to create notes.", "type": "voice"}, {"id": "offline-library", "title": "Offline Farming Notes", "hi": "ऑफलाइन खेती नोट्स", "desc": "Save personal notes locally on this device.", "type": "records"}, {"id": "soil-moisture", "title": "Soil Moisture Log", "hi": "मिट्टी नमी रिकॉर्ड", "desc": "Record field moisture observations and irrigation decisions.", "type": "records"}, {"id": "pest-scouting", "title": "Pest Scouting Log", "hi": "कीट निरीक्षण रिकॉर्ड", "desc": "Log pest observations by field and date.", "type": "records"}, {"id": "disease-log", "title": "Crop Health Log", "hi": "फसल स्वास्थ्य रिकॉर्ड", "desc": "Track symptoms, dates, photos and actions taken.", "type": "records"}, {"id": "farm-labour", "title": "Labour & Task Planner", "hi": "मजदूर और काम योजना", "desc": "Assign farm tasks and record labour costs.", "type": "records"}, {"id": "livestock", "title": "Livestock Care Notes", "hi": "पशुपालन नोट्स", "desc": "Keep vaccination, feed and health reminder notes; not a veterinary diagnosis.", "type": "records"}, {"id": "dairy", "title": "Dairy Income & Feed Log", "hi": "डेयरी रिकॉर्ड", "desc": "Track milk quantity, sales and feed costs.", "type": "records"}, {"id": "compost", "title": "Compost Planner", "hi": "कम्पोस्ट योजना", "desc": "Track compost pile start date, materials and turning reminders.", "type": "records"}, {"id": "organic", "title": "Organic Farming Guide", "hi": "जैविक खेती गाइड", "desc": "Explore organic practices and certification resources.", "type": "library"}, {"id": "protected", "title": "Polyhouse & Protected Farming", "hi": "संरक्षित खेती", "desc": "Learn protected cultivation basics and cost-planning notes.", "type": "library"}, {"id": "horticulture", "title": "Horticulture Guide", "hi": "बागवानी गाइड", "desc": "Explore orchard and horticulture management references.", "type": "library"}, {"id": "water-harvest", "title": "Rainwater Harvesting Planner", "hi": "वर्षा जल संचयन", "desc": "Estimate harvested water from roof/catchment area and rainfall.", "type": "calculator"}, {"id": "weather-journal", "title": "Weather & Field Journal", "hi": "मौसम खेत डायरी", "desc": "Record observed rainfall, temperature and field impact.", "type": "records"}, {"id": "notifications", "title": "Reminders & Notifications", "hi": "रिमाइंडर", "desc": "Create local task reminders and due-date notes.", "type": "records"}, {"id": "reports", "title": "Farm Reports", "hi": "खेती रिपोर्ट", "desc": "Review saved local expenses, income and field logs.", "type": "records"}, {"id": "settings", "title": "Settings & Language", "hi": "सेटिंग और भाषा", "desc": "Choose language, theme and local data preferences.", "type": "settings"}, {"id": "about", "title": "About Farmly Kisan", "hi": "ऐप के बारे में", "desc": "Project information and founder details.", "type": "about"}, {"id": "help", "title": "Help & Support", "hi": "सहायता", "desc": "Usage guide, FAQ and support preparation form.", "type": "help"}, {"id": "admin", "title": "Admin & Content Tools", "hi": "एडमिन टूल्स", "desc": "Admin interface preview; real admin security requires server-side roles.", "type": "integration"}, {"id": "germination-test", "title": "Seed Germination Test", "hi": "बीज अंकुरण जांच", "desc": "Record a simple seed germination test and calculate the germination percentage.", "type": "calculator"}, {"id": "residue-management", "title": "Crop Residue Management", "hi": "फसल अवशेष प्रबंधन", "desc": "Explore safe crop-residue management, composting and mulching options.", "type": "library"}];
+const VIDEOS=[{"title": "DD Kisan – Krishi Vishesh & farmer programmes", "topic": "खेती की तकनीक, मौसम, योजनाएँ और विशेषज्ञ सलाह", "url": "https://prasarbharati.gov.in/en/dd-kisan/", "source": "Prasar Bharati / DD Kisan"}, {"title": "Pusa Samachar – ICAR-IARI", "topic": "फसलवार सलाह, मौसमी खेती और कृषि अनुसंधान", "url": "https://www.youtube.com/@iaripusanewdelhiofficial5271", "source": "ICAR-Indian Agricultural Research Institute"}, {"title": "मिट्टी की सेहत और Soil Health Management", "topic": "मिट्टी जांच, पोषक तत्व, जैविक पदार्थ और जल संरक्षण", "url": "https://www.youtube.com/watch?v=aMl3pq5l-uw", "source": "DD Kisan"}, {"title": "Access Agriculture – Hindi video library", "topic": "टपक सिंचाई, वर्मी कम्पोस्ट, सब्जी उत्पादन और कीट प्रबंधन", "url": "https://www.accessagriculture.org/hi/video-series", "source": "Access Agriculture"}, {"title": "India Science – Agriculture & Dairy Farming", "topic": "जैविक कीट नियंत्रण, ड्रिप सिंचाई, पोषक प्रबंधन और कृषि तकनीक", "url": "https://indiascience.dst.gov.in/all-agriculture-and-diary-farming", "source": "Department of Science & Technology"}];
+const FEATURE_HI={
+  dashboard:["मुखपृष्ठ","खेत की एक झलक, उपयोगी साधन और सहेजे गए खेती के अभिलेख।"],
+  pfarmy:["पी फ़ार्मी फसल जाँच","फसल की तस्वीर चुनें और लक्षणों का विवरण तैयार करें। तस्वीर के विश्लेषण के लिए कृत्रिम बुद्धिमत्ता सेवा जोड़नी होगी।"],
+  "crop-library":["300 से अधिक फसलों की जानकारी","फसलों, मौसम, मिट्टी, बुवाई और कटाई की जानकारी खोजें।"],
+  "crop-recognition":["फसल की पहचान","तस्वीर से फसल पहचानने की सुविधा। इसके लिए कृत्रिम बुद्धिमत्ता सेवा जोड़नी होगी।"],
+  "disease-guide":["फसल रोग मार्गदर्शिका","आम फसल रोगों के लक्षण और बचाव की जानकारी देखें।"],
+  "pest-guide":["कीट पहचान मार्गदर्शिका","सामान्य कीटों के संकेत पहचानें और समेकित कीट प्रबंधन की जानकारी देखें।"],
+  "weed-guide":["खरपतवार पहचान मार्गदर्शिका","आम खरपतवारों के प्रकार और उनसे बचाव के तरीके जानें।"],
+  weather:["वर्तमान मौसम","ताज़ा मौसम की जानकारी दिखाने के लिए मौसम सेवा जोड़नी होगी।"],
+  "weather-alerts":["मौसम चेतावनियाँ","मौसम से जुड़ी टिप्पणियाँ लिखें। ताज़ा चेतावनियों के लिए मौसम सेवा चाहिए।"],
+  mandi:["मंडी भाव","मंडी के ताज़ा भाव दिखाने के लिए सत्यापित सरकारी स्रोत जोड़ना होगा।"],
+  "price-compare":["मंडी भाव की तुलना","दर्ज किए गए मंडी भावों की तुलना करें। तारीख और इकाई जाँचें।"],
+  "soil-guide":["मिट्टी के प्रकार","मिट्टी के प्रकार और खेत में उनकी पहचान के बुनियादी तरीके जानें।"],
+  "soil-test":["मिट्टी जाँच अभिलेख","मिट्टी की जाँच में मिली अम्लता और नाइट्रोजन, फॉस्फोरस व पोटैशियम की मात्रा दर्ज करें।"],
+  "soil-health":["मिट्टी सुधार योजना","मिट्टी की जाँच के आधार पर सुधार के काम तय करें।"],
+  irrigation:["सिंचाई योजना","सिंचाई की तारीखें तय करें और खेत की सिंचाई का हिसाब रखें।"],
+  "water-budget":["पानी की आवश्यकता का अनुमान","क्षेत्रफल और पानी की गहराई से आवश्यक मात्रा का अनुमान लगाएँ।"],
+  fertilizer:["खाद और उर्वरक मार्गदर्शिका","मिट्टी की जाँच के आधार पर पोषक तत्वों की जानकारी लें और मात्रा की स्थानीय पुष्टि करें।"],
+  "fertilizer-calc":["उर्वरक मात्रा की गणना","क्षेत्रफल और दर्ज की गई अनुशंसित दर से कुल मात्रा निकालें।"],
+  "seed-guide":["बीज चयन मार्गदर्शिका","बीज की किस्म, पकने की अवधि, मौसम और स्रोत की तुलना करें।"],
+  "seed-calc":["बीज मात्रा की गणना","क्षेत्रफल और बीज दर से कुल बीज का अनुमान लगाएँ।"],
+  "spray-calc":["छिड़काव घोल की गणना","उत्पाद पर लिखी दर और टंकी की क्षमता से आवश्यक मात्रा निकालें।"],
+  "land-measure":["भूमि क्षेत्रफल की इकाई बदलें","एकड़, हेक्टेयर और वर्ग मीटर के बीच क्षेत्रफल बदलें।"],
+  "farm-map":["खेत का नक्शा और विवरण","खेत का नाम, क्षेत्रफल और स्थान लिखें। नक्शे के लिए मानचित्र सेवा चाहिए।"],
+  "crop-calendar":["फसल कार्यतालिका","बुवाई, सिंचाई, खाद देने और कटाई की तारीखें दर्ज करें।"],
+  "crop-rotation":["फसल चक्र योजना","फसलों का क्रम तय करें और पिछली फसलों का विवरण रखें।"],
+  expense:["खेती का खर्च","बीज, मज़दूरी, खाद, सिंचाई और अन्य खर्च दर्ज करें।"],
+  income:["खेती की आय","फसल की बिक्री, मात्रा, भाव और खरीदार का विवरण दर्ज करें।"],
+  profit:["लाभ की गणना","आय, कुल लागत और शुद्ध लाभ का अनुमान लगाएँ।"],
+  "break-even":["लागत वसूली का भाव","दर्ज लागत निकालने के लिए न्यूनतम बिक्री भाव जानें।"],
+  yield:["उपज का अनुमान","क्षेत्रफल और प्रति इकाई संभावित उपज से कुल पैदावार का अनुमान लगाएँ।"],
+  harvest:["कटाई की तैयारी","फसल के पकने के संकेत और कटाई की संभावित तारीख दर्ज करें।"],
+  "post-harvest":["कटाई के बाद की देखभाल","सफाई, सुखाने, छँटाई और सुरक्षित रखरखाव की बुनियादी जानकारी लें।"],
+  storage:["फसल भंडारण मार्गदर्शिका","भंडार की सफाई, नमी नियंत्रण और कीटों से बचाव की जानकारी देखें।"],
+  marketplace:["किसान बाज़ार","उपज और उत्पादों का बिक्री विवरण इस उपकरण पर तैयार करें। इंटरनेट पर प्रकाशित करने के लिए सेवा जोड़नी होगी।"],
+  "buyer-connect":["खरीदारों से संपर्क","संभावित खरीदारों और उनसे अगली बातचीत का विवरण रखें।"],
+  machinery:["कृषि यंत्रों की जानकारी","कृषि यंत्रों की ज़रूरतों की तुलना करें और रखरखाव का विवरण लिखें।"],
+  rental:["कृषि यंत्र किराया योजना","किराया देने वाले, तारीखों और अनुमानित शुल्क का विवरण दर्ज करें।"],
+  drone:["खेती में ड्रोन का उपयोग","उपयोग, सुरक्षा और नियमों की बुनियादी जानकारी लें। बुकिंग के लिए सेवा देने वाली संस्था चाहिए।"],
+  satellite:["उपग्रह से खेत की निगरानी","खेत की निगरानी के बारे में जानें। तस्वीरों के लिए उपग्रह सेवा जोड़नी होगी।"],
+  "government-schemes":["सरकारी योजनाएँ","योजनाओं की जानकारी देखें और सरकारी वेबसाइट पर पात्रता की पुष्टि करें।"],
+  insurance:["फसल बीमा मार्गदर्शिका","बीमा दावे की तैयारी समझें और योजना की आधिकारिक वेबसाइट देखें।"],
+  "loan-guide":["कृषि ऋण मार्गदर्शिका","ऋण से जुड़ी जानकारी और आधिकारिक बैंक वेबसाइट देखें। यहाँ ऋण स्वीकृत नहीं किया जाता।"],
+  subsidy:["अनुदान और सहायता","सरकारी कृषि सहायता और आवेदन की जानकारी ढूँढें।"],
+  training:["किसान प्रशिक्षण और पाठ्यक्रम","सार्वजनिक कृषि संस्थानों की प्रशिक्षण सामग्री खोजें।"],
+  videos:["खेती के वीडियो और सुझाव","खेती के चुने हुए वीडियो, सीखने की सामग्री और सुरक्षा सुझाव देखें।"],
+  "expert-questions":["कृषि विशेषज्ञ से सवाल","फसल, जगह और तस्वीर का विवरण लिखकर कृषि विशेषज्ञ या कृषि विज्ञान केंद्र के लिए सवाल तैयार करें।"],
+  community:["किसान समुदाय","अपना संदेश इस उपकरण पर तैयार करें। सार्वजनिक चर्चा के लिए संचालन और तकनीकी व्यवस्था चाहिए।"],
+  news:["कृषि समाचार","कृषि की जानकारी और समाचार के भरोसेमंद स्रोत खोलें।"],
+  voice:["बोलकर लिखें","अगर आपका ब्राउज़र आवाज़ पहचान सकता है, तो बोलकर अपना विवरण लिखें।"],
+  "offline-library":["खेती की निजी टिप्पणियाँ","अपनी टिप्पणियाँ इसी उपकरण पर सहेजें।"],
+  "soil-moisture":["मिट्टी की नमी का अभिलेख","खेत की नमी और सिंचाई से जुड़े फैसले दर्ज करें।"],
+  "pest-scouting":["कीट निरीक्षण का अभिलेख","किस खेत में कब कौन से कीट दिखे, इसका विवरण रखें।"],
+  "disease-log":["फसल स्वास्थ्य का अभिलेख","लक्षणों, तारीखों, तस्वीरों और उठाए गए कदमों का विवरण रखें।"],
+  "farm-labour":["मज़दूरी और काम की योजना","खेती के काम बाँटें और मज़दूरी का खर्च दर्ज करें।"],
+  livestock:["पशुपालन की टिप्पणियाँ","टीकाकरण, चारे और स्वास्थ्य की तारीखें लिखें। यह पशु रोग की जाँच नहीं है।"],
+  dairy:["दूध की आय और चारे का हिसाब","दूध की मात्रा, बिक्री और चारे की लागत दर्ज करें।"],
+  compost:["जैविक खाद की योजना","खाद के ढेर की शुरुआत, सामग्री और पलटने की तारीखें दर्ज करें।"],
+  organic:["जैविक खेती मार्गदर्शिका","जैविक खेती और प्रमाणन की जानकारी देखें।"],
+  protected:["पॉलीहाउस और संरक्षित खेती","संरक्षित खेती की बुनियादी जानकारी लें और खर्च की योजना बनाएँ।"],
+  horticulture:["बागवानी मार्गदर्शिका","फलोद्यान और बागवानी प्रबंधन की जानकारी देखें।"],
+  "water-harvest":["वर्षा जल संचयन","छत या जलग्रहण क्षेत्र और वर्षा की मात्रा से जमा होने वाले पानी का अनुमान लगाएँ।"],
+  "weather-journal":["मौसम और खेत की दैनिकी","वर्षा, तापमान और खेत पर पड़े असर का विवरण रखें।"],
+  notifications:["याद दिलाने वाले काम और सूचनाएँ","इस उपकरण पर काम और उनकी अंतिम तारीखें लिखें।"],
+  reports:["खेती का लेखा-जोखा","सहेजे गए खर्च, आय और खेत के अभिलेख देखें।"],
+  settings:["भाषा और व्यवस्थाएँ","भाषा चुनें और इस उपकरण पर सहेजे गए अभिलेख सँभालें।"],
+  about:["फ़ार्मली किसान के बारे में","परियोजना और संस्थापक की जानकारी।"],
+  help:["सहायता और सुझाव","उपयोग में आ रही समस्या या अपना सुझाव इस उपकरण पर लिखें।"],
+  admin:["सामग्री और प्रशासन के साधन","प्रशासन की झलक। सुरक्षित पहुँच के लिए सर्वर पर अधिकार तय करने होंगे।"],
+  "germination-test":["बीज अंकुरण जाँच","जाँचे गए और अंकुरित बीजों की संख्या से अंकुरण प्रतिशत निकालें।"],
+  "residue-management":["फसल अवशेष प्रबंधन","फसल अवशेषों का सुरक्षित उपयोग, जैविक खाद बनाना और मिट्टी ढकने के तरीके जानें।"]
+};
+const icons={dashboard:"🏠",scanner:"📷",library:"📖",integration:"🔌",records:"📝",calculator:"🧮",links:"🔗",videos:"🎬",voice:"🎙️",settings:"⚙️",about:"🌱",help:"❔"};
+const featureById=Object.fromEntries(FEATURES.map(feature=>[feature.id,feature]));
+const quickLinks=["dashboard","pfarmy","videos"];
+const menuLinks=["videos","offline-library","notifications","reports","about","help"];
+const featured=["pfarmy","crop-library","weather","mandi","seed-calc","fertilizer-calc","profit","videos"];
+const $=selector=>document.querySelector(selector);
+let lang=localStorage.getItem("fk_language")==="en"?"en":"hi";
+let current="dashboard",photo=null,scanStatus="",voiceSession=null;
+let records=JSON.parse(localStorage.getItem("fk_records")||"[]");
+const text=(english,hindi)=>lang==="hi"?hindi:english;
+const brand=()=>text("Farmly Kisan","फ़ार्मली किसान");
+const tagline=()=>text("Smart farming, better tomorrow","समझदारी से खेती, बेहतर कल");
+const credit=()=>text("Founder & developer: Piyush Srivastava","संस्थापक और विकासकर्ता: पीयूष श्रीवास्तव");
+const advice=()=>text("Verify farming guidance with a local agricultural expert or extension centre.","खेती की सलाह की पुष्टि स्थानीय कृषि विशेषज्ञ या कृषि विज्ञान केंद्र से करें।");
+const title=feature=>text(feature.title,FEATURE_HI[feature.id][0]);
+const description=feature=>text(feature.desc,FEATURE_HI[feature.id][1]);
+const icon=feature=>icons[feature.type]||"🌱";
+const number=value=>new Intl.NumberFormat(text("en-IN","hi-IN")).format(value);
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const button=(id,label,style="")=>`<button type="button" class="btn ${style}" id="${id}">${label}</button>`;
+const pageButton=(id,label,style="")=>`<button type="button" class="btn ${style}" data-page="${id}"><span aria-hidden="true">${icon(featureById[id])}</span>${label}</button>`;
+const resultBox=(id="result",hidden=true)=>`<div id="${id}" class="${hidden?"result hidden":""}" aria-live="polite"></div>`;
+const footer=()=>`<footer class="footer">${brand()} · ${credit()} · ${advice()}</footer>`;
+
+function saveRecords(){localStorage.setItem("fk_records",JSON.stringify(records))}
+function updateNavigation(){
+  document.querySelectorAll(".navitem").forEach(item=>{
+    const active=item.dataset.page===current&&!$("#search").value.trim();
+    item.classList.toggle("active",active);
+    if(active)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current");
+  });
+}
+function renderChrome(){
+  document.documentElement.lang=lang;
+  document.title=`${brand()} — ${tagline()}`;
+  $("meta[name=description]").content=text("Farmly Kisan: farming tools, field notes and practical resources in one place.","फ़ार्मली किसान: खेती के साधन, खेत का लेखा-जोखा और उपयोगी जानकारी एक जगह।");
+  $("#brandName").textContent=brand();
+  $("#tagline").textContent=tagline();
+  $("#navToggle").setAttribute("aria-label",text("Navigation","मुख्य सूची"));
+  $("#dots").setAttribute("aria-label",text("More options","अन्य विकल्प"));
+  $("#language").setAttribute("aria-label",text("Interface language","भाषा चुनें"));
+  $("#search").placeholder=text("Search farming tools…","खेती के साधन खोजें…");
+  $("#search").setAttribute("aria-label",text("Search farming tools","खेती के साधन खोजें"));
+  document.querySelectorAll("[data-lang]").forEach(option=>{
+    option.textContent=option.dataset.lang==="en"?text("English","अंग्रेज़ी"):text("Hindi","हिंदी");
+    option.setAttribute("aria-pressed",String(option.dataset.lang===lang));
+  });
+  const navItem=id=>`<button type="button" class="navitem" data-page="${id}"><span class="ico" aria-hidden="true">${icon(featureById[id])}</span>${title(featureById[id])}</button>`;
+  const sidebar=$("#sidebar"),scroll=sidebar.scrollTop;
+  sidebar.innerHTML=`<nav aria-label="${text("Farming tools","खेती के साधन")}"><div class="navtitle">${text("Workspace","कार्यस्थल")}</div>${quickLinks.map(navItem).join("")}<div class="navtitle">${text("Tool directory","साधनों की सूची")}</div>${FEATURES.filter(feature=>!quickLinks.includes(feature.id)).map(feature=>navItem(feature.id)).join("")}</nav>`;
+  sidebar.scrollTop=scroll;
+  $("#moreMenu").innerHTML=menuLinks.map(id=>`<button type="button" data-page="${id}">${title(featureById[id])}</button>`).join("");
+}
+function card(feature){
+  return `<button type="button" class="card feature" data-page="${feature.id}"><span class="feature-top" aria-hidden="true"><span class="ficon">${icon(feature)}</span><span class="feature-arrow">↗</span></span><span class="feature-title">${title(feature)}</span><span class="muted small">${description(feature)}</span></button>`;
+}
+function renderHome(){
+  $("#main").innerHTML=`<section class="hero"><div class="hero-content"><span class="eyebrow">${text("The farming workspace","किसानों का कार्यस्थल")}</span><h1>${text("Better tools for every field.","हर खेत के लिए बेहतर साधन।")}</h1><p>${text("Plan your farm, keep track of your work, and find practical farming resources in one place.","खेती की योजना बनाएँ, अपने काम का हिसाब रखें और उपयोगी कृषि जानकारी एक ही जगह पाएँ।")}</p><div class="actions">${pageButton("pfarmy",text("Check a crop photo","फसल की तस्वीर जाँचें"),"primary")}${pageButton("videos",text("Farming videos","खेती के वीडियो"))}</div></div>
+  <svg class="hero-art" viewBox="0 0 530 310" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="fieldFade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff"/></linearGradient><mask id="fieldMask"><rect width="530" height="310" fill="url(#fieldFade)"/></mask></defs><g mask="url(#fieldMask)"><circle cx="402" cy="95" r="49" fill="#e4bb60"/><circle cx="402" cy="95" r="59" fill="none" stroke="#e5cb87" stroke-opacity=".45"/><path d="M0 214Q145 82 291 178Q397 109 530 149V310H0Z" fill="#5b8360"/><path d="M0 246Q155 124 286 215Q407 150 530 166V310H0Z" fill="#3e6d4e"/><path d="M0 278Q169 192 294 234Q413 190 530 188V310H0Z" fill="#2b563e"/><g fill="none" stroke="#b8c77d" stroke-opacity=".66" stroke-width="1.3"><path d="M12 310Q193 185 530 179"/><path d="M77 310Q248 200 530 188"/><path d="M143 310Q293 214 530 199"/><path d="M213 310Q346 229 530 211"/><path d="M286 310Q398 242 530 225"/><path d="M358 310Q444 260 530 242"/><path d="M433 310Q482 283 530 263"/></g></g></svg></section>
+  <div class="statrow"><div class="card stat"><strong>${number(FEATURES.length)}</strong><span class="muted small">${text("Farming tools","खेती के साधन")}</span></div><div class="card stat"><strong>${number(records.length)}</strong><span class="muted small">${text("Saved records","सहेजे गए अभिलेख")}</span></div><div class="card stat"><strong>${text("English","हिंदी")}</strong><span class="muted small">${text("Active language","चुनी हुई भाषा")}</span></div></div>
+  <section><div class="sectionhead"><h2>${text("Popular tools","लोकप्रिय साधन")}</h2></div><div class="grid">${featured.map(id=>card(featureById[id])).join("")}</div></section>
+  <section><div class="sectionhead"><h2>${text("All tools","सभी साधन")}</h2><span class="pill">${number(FEATURES.length)}</span></div><div class="grid" id="featureGrid">${FEATURES.map(card).join("")}</div></section>${footer()}`;
+}
+function renderSearch(){
+  const query=$("#search").value.trim().toLocaleLowerCase();
+  if(!query){renderPage(current);return}
+  const matches=FEATURES.filter(feature=>[feature.title,feature.hi,feature.desc,...FEATURE_HI[feature.id]].some(value=>value.toLocaleLowerCase().includes(query)));
+  $("#main").innerHTML=`<div class="pagehead"><h1>${text("Search results","खोज के परिणाम")}</h1><span class="pill" role="status">${number(matches.length)}</span></div>${matches.length?`<div class="grid">${matches.map(card).join("")}</div>`:`<p class="card muted">${text("No matching tools. Try a different search.","कोई साधन नहीं मिला। किसी और शब्द से खोजें।")}</p>`}${footer()}`;
+  updateNavigation();
+}
+function field(id,label,placeholder="",type="number"){
+  return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type==="number"?'step="any"':''} placeholder="${placeholder}"></div>`;
+}
+function noteField(id,label,placeholder=""){
+  return `<div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`;
+}
+function recordsPage(feature){
+  return `<div class="card"><p class="muted">${description(feature)}</p>${field("recTitle",text("Title or subject","शीर्षक या विषय"),text("e.g. Wheat field irrigation","जैसे: गेहूँ के खेत की सिंचाई"),"text")}${noteField("recNote",text("Details, dates or quantities","विवरण, तारीख या मात्रा"),text("Write your details here…","यहाँ अपना विवरण लिखें…"))}${button("saveRec",text("Save on this device","इस उपकरण पर सहेजें"),"primary")}${resultBox("saveStatus",false)}<div id="recordList"></div></div>`;
+}
+function scannerPage(){
+  return `<div class="card"><p class="muted">${text("Use clear photos of the whole plant and a close-up of the symptoms. Pictures of both sides of a leaf can help.","पूरे पौधे और लक्षणों की अलग-अलग, साफ़ तस्वीरें लें। पत्ती के दोनों तरफ़ की तस्वीरें उपयोगी हो सकती हैं।")}</p><div class="scannerbox"><strong>${text("Choose a crop photo or open the camera","फसल की तस्वीर चुनें या कैमरा खोलें")}</strong><div class="actions" style="justify-content:center"><label class="btn primary file-choice"><input id="photoInput" type="file" accept="image/*">${text("Choose photo","तस्वीर चुनें")}</label><label class="btn file-choice"><input id="cameraInput" type="file" accept="image/*" capture="environment">${text("Open camera","कैमरा खोलें")}</label></div><img id="preview" class="preview" hidden alt="${text("Selected crop photo","फसल की चुनी हुई तस्वीर")}"><div id="photoName" class="muted small"></div></div>${field("cropName",text("Crop name (if known)","फसल का नाम (यदि पता हो)"),text("e.g. Wheat, rice, tomato","जैसे: गेहूँ, धान, टमाटर"),"text")}${noteField("symptoms",text("Symptoms and when they started","लक्षण और उनके शुरू होने का समय"),text("e.g. Yellow spots on leaves for four days","जैसे: चार दिन से पत्तियों पर पीले धब्बे"))}${field("location",text("District or state (optional)","ज़िला या राज्य (वैकल्पिक)"),text("e.g. Raebareli, Uttar Pradesh","जैसे: रायबरेली, उत्तर प्रदेश"),"text")}<div class="actions">${button("scanBtn",text("Prepare symptom report","लक्षणों का विवरण तैयार करें"),"primary")}${button("clearPhoto",text("Remove photo","तस्वीर हटाएँ"))}</div>${resultBox("scanResult",false)}<div class="result warning">${text("The AI service is not connected. You can preview the photo and save your symptoms, but this tool does not diagnose crop diseases.","कृत्रिम बुद्धिमत्ता सेवा नहीं जुड़ी है। आप तस्वीर देख सकते हैं और लक्षण सहेज सकते हैं, लेकिन यह साधन फसल के रोग की पुष्टि नहीं करता।")}</div></div>`;
+}
+const VIDEO_LABELS=[
+  [["DD Kisan — Krishi Vishesh and farmer programmes","Farming techniques, weather, government schemes and expert advice","Prasar Bharati / DD Kisan"],["डीडी किसान — कृषि विशेष और किसान कार्यक्रम","खेती की तकनीक, मौसम, योजनाएँ और विशेषज्ञ सलाह","प्रसार भारती / डीडी किसान"]],
+  [["Pusa Samachar — Indian Agricultural Research Institute","Crop advice, seasonal farming and agricultural research","ICAR — Indian Agricultural Research Institute"],["पूसा समाचार — भारतीय कृषि अनुसंधान संस्थान","फसलवार सलाह, मौसमी खेती और कृषि अनुसंधान","भारतीय कृषि अनुसंधान परिषद — भारतीय कृषि अनुसंधान संस्थान"]],
+  [["Soil Health Management","Soil testing, nutrients, organic matter and water conservation","DD Kisan"],["मिट्टी की सेहत और उसका प्रबंधन","मिट्टी की जाँच, पोषक तत्व, जैविक पदार्थ और जल संरक्षण","डीडी किसान"]],
+  [["Access Agriculture — Hindi video library","Drip irrigation, vermicomposting, vegetable production and pest management","Access Agriculture"],["एक्सेस एग्रीकल्चर — हिंदी वीडियो संग्रह","टपक सिंचाई, केंचुआ खाद, सब्ज़ी उत्पादन और कीट प्रबंधन","एक्सेस एग्रीकल्चर"]],
+  [["India Science — Agriculture and Dairy Farming","Biological pest control, drip irrigation, nutrient management and farming technology","Department of Science and Technology"],["इंडिया साइंस — कृषि और दुग्ध उत्पादन","जैविक कीट नियंत्रण, टपक सिंचाई, पोषक तत्व प्रबंधन और कृषि तकनीक","विज्ञान और प्रौद्योगिकी विभाग"]]
+];
+function videosPage(){
+  return `<div class="card"><p class="muted">${text("Use these farming resources for learning. Before applying a product or rate mentioned in a video, check the label and consult a local agricultural expert.","खेती सीखने के लिए इन संसाधनों को देखें। वीडियो में बताया गया उत्पाद या उसकी मात्रा इस्तेमाल करने से पहले उत्पाद का लेबल जाँचें और स्थानीय कृषि विशेषज्ञ से सलाह लें।")}</p>${VIDEOS.map((video,index)=>{
+    const [name,topic,source]=VIDEO_LABELS[index][lang==="hi"?1:0];
+    return `<div class="video"><div><strong>${name}</strong><div class="muted small">${topic}</div><div class="muted small">${text("Source:","स्रोत:")} ${source}</div></div><a href="${video.url}" target="_blank" rel="noopener">${text("Open resource","संसाधन खोलें")} ↗</a></div>`;
+  }).join("")}<div class="result warning">${text("Prefer advice from your district agricultural extension centre or state agricultural university. A video’s advice may not suit every crop or district.","अपने ज़िले के कृषि विज्ञान केंद्र या राज्य कृषि विश्वविद्यालय की सलाह को प्राथमिकता दें। किसी वीडियो की सलाह हर फसल या ज़िले के लिए उपयुक्त नहीं होती।")}</div></div>`;
+}
+function integrationPage(feature){
+  return `<div class="card"><p>${description(feature)}</p><div class="result warning">${text("This tool needs a verified external service. Live weather, market prices or AI results are not available until that service is connected.","इस साधन के लिए सत्यापित बाहरी सेवा चाहिए। सेवा जुड़ने तक ताज़ा मौसम, मंडी भाव या कृत्रिम बुद्धिमत्ता के परिणाम उपलब्ध नहीं हैं।")}</div>${field("queryInput",text("Location, farm or search term","स्थान, खेत या खोज का विषय"),text("District, market, farm or service name","ज़िला, मंडी, खेत या सेवा का नाम"),"text")}${button("saveQuery",text("Save search as a note","खोज को टिप्पणी के रूप में सहेजें"))}<p class="muted small">${text("Keep service credentials on the server, not in the public page.","सेवा की गोपनीय जानकारी सर्वर पर रखें, सार्वजनिक पृष्ठ पर नहीं।")}</p></div>`;
+}
+function linksPage(feature){
+  const links=[
+    [text("PM-KISAN official portal","प्रधानमंत्री किसान सम्मान निधि"),"https://pmkisan.gov.in/"],
+    [text("Department of Agriculture and Farmers Welfare","कृषि एवं किसान कल्याण विभाग"),"https://agriwelfare.gov.in/"],
+    [text("Soil Health Card","मृदा स्वास्थ्य कार्ड"),"https://soilhealth.dac.gov.in/"],
+    [text("National Agriculture Market (e-NAM)","राष्ट्रीय कृषि बाज़ार"),"https://enam.gov.in/"],
+    [text("India Meteorological Department","भारत मौसम विज्ञान विभाग"),"https://mausam.imd.gov.in/"]
+  ];
+  return `<div class="card"><p>${description(feature)}</p>${links.map(([name,url])=>`<div class="video"><strong>${name}</strong><a href="${url}" target="_blank" rel="noopener">${text("Official website","आधिकारिक वेबसाइट")} ↗</a></div>`).join("")}<p class="small muted">${text("Verify eligibility, deadlines and benefits on the official portal.","पात्रता, अंतिम तिथि और लाभ की पुष्टि आधिकारिक वेबसाइट पर करें।")}</p></div>`;
+}
+function aboutPage(){return `<div class="card"><h2>${brand()}</h2><p>${tagline()}</p><p><strong>${credit()}</strong></p><p class="muted">${text("Farmly Kisan brings farming tools and resources together. Live AI, weather, market data, online listings and secure accounts need connected services.","फ़ार्मली किसान खेती के साधन और संसाधन एक जगह लाता है। कृत्रिम बुद्धिमत्ता, ताज़ा मौसम और मंडी भाव, इंटरनेट पर बिक्री और सुरक्षित खातों के लिए बाहरी सेवाएँ जोड़नी होंगी।")}</p></div>`}
+function helpPage(){return `<div class="card"><p>${text("Having trouble using a tool? Write down the issue and save it on this device.","किसी साधन के उपयोग में परेशानी है? समस्या लिखें और इसी उपकरण पर सहेजें।")}</p>${noteField("helpText",text("Issue or suggestion","समस्या या सुझाव"))}${button("saveHelp",text("Save feedback","सुझाव सहेजें"),"primary")}</div>`}
+function voicePage(){return `<div class="card"><p>${description(featureById.voice)}</p>${button("startVoice",text("Start speaking","बोलना शुरू करें"),"primary")}${noteField("voiceText",text("Your note","आपकी टिप्पणी"),text("Your speech appears here…","आपकी कही बात यहाँ दिखाई देगी…"))}${button("saveVoice",text("Save note","टिप्पणी सहेजें"))}</div>`}
+function settingsPage(){return `<div class="card"><p>${text("Records are stored in this browser. Clearing browser data may erase them.","अभिलेख इसी ब्राउज़र में सहेजे जाते हैं। ब्राउज़र का संग्रह साफ़ करने पर ये मिट सकते हैं।")}</p><div class="actions">${button("exportData",text("Download records (JSON)","अभिलेख डाउनलोड करें (जेसन)"))}${button("clearData",text("Delete all local records","इस उपकरण के सभी अभिलेख मिटाएँ"))}</div></div>`}
+function genericPage(feature){return `<div class="card"><p>${description(feature)}</p>${noteField("genericNote",text("Notes about your farm or question","खेत या सवाल के बारे में अपनी टिप्पणी"),text("Write about your crop, field or question…","अपनी फसल, खेत या सवाल के बारे में लिखें…"))}${button("saveGeneric",text("Save note","टिप्पणी सहेजें"),"primary")}<div class="result warning">${text("For crop-specific fertilizer or crop protection rates, check your soil test, the product label and advice from a local agricultural expert.","फसल के अनुसार खाद या फसल सुरक्षा उत्पाद की सही मात्रा के लिए मिट्टी की जाँच, उत्पाद का लेबल और स्थानीय कृषि विशेषज्ञ की सलाह देखें।")}</div></div>`}
+
+const acreArea=()=>text("Field area (acres)","खेत का क्षेत्रफल (एकड़)");
+const squareMetres=()=>text("Field area (square metres)","खेत का क्षेत्रफल (वर्ग मीटर)");
+const quantityLabel=()=>text("Harvest quantity (quintals)","उपज की मात्रा (क्विंटल)");
+const salePrice=()=>text("Sale price (₹ per quintal)","बिक्री भाव (₹ प्रति क्विंटल)");
+const costLabel=()=>text("Total cost (₹)","कुल लागत (₹)");
+const calculators={
+  "land-measure":()=>field("v",text("Area","क्षेत्रफल"),"1.5")+`<div class="field"><label for="unit">${text("Unit","इकाई")}</label><select id="unit"><option value="acre">${text("Acre","एकड़")}</option><option value="hectare">${text("Hectare","हेक्टेयर")}</option><option value="sqm">${text("Square metre","वर्ग मीटर")}</option></select></div>`,
+  "seed-calc":()=>field("area",acreArea(),"1")+field("rate",text("Seed rate (kilograms per acre)","बीज दर (किलोग्राम प्रति एकड़)"),"20"),
+  "fertilizer-calc":()=>field("area",acreArea(),"1")+field("dose",text("Recommended product rate (kilograms per acre)","मिट्टी की जाँच या विशेषज्ञ से मिली दर (किलोग्राम प्रति एकड़)"),"25"),
+  "spray-calc":()=>field("tank",text("Tank capacity (litres)","टंकी की क्षमता (लीटर)"),"15")+field("dose",text("Label rate (millilitres per litre)","लेबल पर दी गई दर (मिलीलीटर प्रति लीटर)"),"1"),
+  "water-budget":()=>field("area",squareMetres(),"1000")+field("depth",text("Water depth (millimetres)","पानी की गहराई (मिलीमीटर)"),"25"),
+  profit:()=>field("qty",quantityLabel(),"20")+field("price",salePrice(),"2500")+field("cost",costLabel(),"30000"),
+  "break-even":()=>field("qty",quantityLabel(),"20")+field("cost",costLabel(),"30000"),
+  yield:()=>field("area",acreArea(),"1")+field("yieldrate",text("Expected yield (quintals per acre)","अनुमानित उपज (क्विंटल प्रति एकड़)"),"15"),
+  "price-compare":()=>field("m1",text("Mandi 1 price (₹ per quintal)","मंडी 1 का भाव (₹ प्रति क्विंटल)"))+field("m2",text("Mandi 2 price (₹ per quintal)","मंडी 2 का भाव (₹ प्रति क्विंटल)")),
+  "water-harvest":()=>field("area",text("Roof or catchment area (square metres)","छत या जलग्रहण क्षेत्र (वर्ग मीटर)"),"100")+field("rain",text("Rainfall (millimetres)","वर्षा (मिलीमीटर)"),"100")+field("eff",text("Collection efficiency (%)","संग्रह दक्षता (%)"),"80"),
+  "germination-test":()=>field("tested",text("Seeds tested","जाँचे गए बीज"),"100")+field("sprouted",text("Seeds sprouted","अंकुरित बीज"),"80")
+};
+function calculator(id){
+  return `<div class="card"><p class="muted">${text("Results are based on the values you enter. Follow local agricultural advice and product labels when making field decisions.","गणना आपके दर्ज किए गए मानों पर आधारित है। खेत के फैसलों के लिए स्थानीय कृषि सलाह और उत्पाद के लेबल का पालन करें।")}</p>${calculators[id]()}<div class="actions">${button("runCalc",text("Calculate","गणना करें"),"primary")}${button("resetCalc",text("Reset","फिर से भरें"),"ghost")}</div>${resultBox()}</div>`;
+}
+const inputNumber=id=>Number($("#"+id).value);
+const invalid=()=>new Error(text("Enter valid values.","सही मान भरें।"));
+const calcResults={
+  "land-measure":()=>{
+    const area=inputNumber("v"),unit=$("#unit").value;
+    if(area<=0)throw new Error(text("Enter an area greater than zero.","शून्य से अधिक क्षेत्रफल भरें।"));
+    const metres=area*(unit==="acre"?4046.8564:unit==="hectare"?10000:1);
+    const acres=(metres/4046.8564).toFixed(4),hectares=(metres/10000).toFixed(4),square=metres.toFixed(2);
+    return text(`Area: ${acres} acres · ${hectares} hectares · ${square} square metres`,`क्षेत्रफल: ${acres} एकड़ · ${hectares} हेक्टेयर · ${square} वर्ग मीटर`);
+  },
+  "seed-calc":()=>{
+    const area=inputNumber("area"),rate=inputNumber("rate");
+    if(area<=0||rate<=0)throw new Error(text("Both values must be greater than zero.","दोनों मान शून्य से अधिक होने चाहिए।"));
+    const amount=(area*rate).toFixed(2);
+    return text(`Estimated seed: ${amount} kilograms`,`बीज की अनुमानित मात्रा: ${amount} किलोग्राम`);
+  },
+  "fertilizer-calc":()=>{
+    const area=inputNumber("area"),dose=inputNumber("dose");
+    if(area<=0||dose<=0)throw invalid();
+    const amount=(area*dose).toFixed(2);
+    return text(`Total product: ${amount} kilograms. This calculation uses your entered rate; confirm the rate with a soil test and local guidance.`,`उत्पाद की कुल मात्रा: ${amount} किलोग्राम। गणना आपकी दर्ज दर पर आधारित है। सही दर के लिए मिट्टी की जाँच और स्थानीय सलाह लें।`);
+  },
+  "spray-calc":()=>{
+    const tank=inputNumber("tank"),dose=inputNumber("dose");
+    if(tank<=0||dose<=0)throw invalid();
+    const amount=(tank*dose).toFixed(2);
+    return text(`Product for this tank: ${amount} millilitres. Follow the product label and check whether the products can be mixed and what protective equipment is required.`,`इस टंकी के लिए उत्पाद: ${amount} मिलीलीटर। लेबल के निर्देश मानें और जाँचें कि उत्पादों को मिलाया जा सकता है या नहीं और कौन से सुरक्षा उपकरण चाहिए।`);
+  },
+  "water-budget":()=>{
+    const area=inputNumber("area"),depth=inputNumber("depth");
+    if(area<=0||depth<0)throw invalid();
+    const amount=(area*depth).toFixed(0);
+    return text(`Estimated water: ${amount} litres. One millimetre of depth equals one litre per square metre; actual needs depend on soil, crop and weather.`,`पानी की अनुमानित मात्रा: ${amount} लीटर। एक मिलीमीटर गहराई प्रति वर्ग मीटर एक लीटर के बराबर है। वास्तविक ज़रूरत मिट्टी, फसल और मौसम पर निर्भर है।`);
+  },
+  profit:()=>{
+    const quantity=inputNumber("qty"),price=inputNumber("price"),cost=inputNumber("cost");
+    if(quantity<0||price<0||cost<0)throw new Error(text("Enter values of zero or more.","शून्य या उससे अधिक मान भरें।"));
+    const revenue=(quantity*price).toFixed(2),profit=(quantity*price-cost).toFixed(2);
+    return text(`Total revenue: ₹${revenue} · Estimated profit: ₹${profit}`,`कुल आय: ₹${revenue} · अनुमानित लाभ: ₹${profit}`);
+  },
+  "break-even":()=>{
+    const quantity=inputNumber("qty"),cost=inputNumber("cost");
+    if(quantity<=0||cost<0)throw new Error(text("Enter a positive harvest quantity and a cost of zero or more.","उपज शून्य से अधिक और लागत शून्य या उससे अधिक होनी चाहिए।"));
+    const price=(cost/quantity).toFixed(2);
+    return text(`Break-even price: ₹${price} per quintal`,`लागत वसूलने का न्यूनतम भाव: ₹${price} प्रति क्विंटल`);
+  },
+  yield:()=>{
+    const area=inputNumber("area"),rate=inputNumber("yieldrate");
+    if(area<=0||rate<0)throw invalid();
+    const amount=(area*rate).toFixed(2);
+    return text(`Estimated total yield: ${amount} quintals`,`अनुमानित कुल उपज: ${amount} क्विंटल`);
+  },
+  "price-compare":()=>{
+    const first=inputNumber("m1"),second=inputNumber("m2");
+    if(first<=0||second<=0)throw new Error(text("Enter both market prices.","दोनों मंडियों के भाव भरें।"));
+    const market=first>second?1:2,price=Math.max(first,second).toFixed(2),difference=Math.abs(first-second).toFixed(2);
+    const comparison=first===second?text(`Both mandis have the same price: ₹${price}.`,`दोनों मंडियों का भाव समान है: ₹${price}।`):text(`Mandi ${market} has the higher price: ₹${price} (difference ₹${difference}).`,`मंडी ${market} का भाव ₹${price} है, जो ₹${difference} अधिक है।`);
+    return `${comparison} ${text("Verify the date and source of the prices.","भाव की तारीख और स्रोत की पुष्टि करें।")}`;
+  },
+  "water-harvest":()=>{
+    const area=inputNumber("area"),rain=inputNumber("rain"),efficiency=inputNumber("eff");
+    if(area<=0||rain<0||efficiency<0||efficiency>100)throw invalid();
+    const amount=(area*rain*efficiency/100).toFixed(0);
+    return text(`Estimated collection: ${amount} litres. Actual volume depends on runoff and system losses.`,`जल संग्रह का अनुमान: ${amount} लीटर। वास्तविक मात्रा बहकर निकलने या व्यवस्था में बर्बाद होने वाले पानी पर निर्भर है।`);
+  },
+  "germination-test":()=>{
+    const tested=inputNumber("tested"),sprouted=inputNumber("sprouted");
+    if(tested<=0||sprouted<0||sprouted>tested)throw new Error(text("Enter valid counts. Sprouted seeds cannot exceed the number tested.","सही संख्या भरें। अंकुरित बीजों की संख्या जाँचे गए बीजों से अधिक नहीं हो सकती।"));
+    const rate=(sprouted/tested*100).toFixed(1);
+    return text(`Germination rate: ${rate}%`,`अंकुरण प्रतिशत: ${rate}%`);
+  }
+};
+
+function renderPage(id){
+  const feature=featureById[id]||featureById.dashboard;
+  current=feature.id;
+  if(current==="dashboard"){renderHome();updateNavigation();return}
+  const pages={videos:videosPage,scanner:scannerPage,records:recordsPage,integration:integrationPage,links:linksPage,about:aboutPage,help:helpPage,voice:voicePage,settings:settingsPage};
+  const content=Object.hasOwn(calculators,current)
+    ?calculator(current)+(current==="germination-test"?genericPage(feature):"")
+    :(pages[feature.type]||genericPage)(feature);
+  $("#main").innerHTML=`<div class="pagehead"><button type="button" class="iconbtn back" data-page="dashboard" aria-label="${text("Back to dashboard","मुखपृष्ठ पर लौटें")}">←</button><h1 tabindex="-1">${title(feature)}</h1></div><div class="pagebody">${content}</div>${footer()}`;
+  updateNavigation();
+  bindPage();
+}
+function reportStatus(id,message,warning=false){
+  const target=$("#"+id);
+  if(!target)return;
+  target.textContent=message;
+  target.classList.toggle("result",Boolean(message));
+  target.classList.toggle("warning",warning);
+  target.classList.toggle("hidden",!message);
+}
+function showRecords(){
+  const list=$("#recordList");
+  if(!list)return;
+  list.innerHTML=records.length?records.slice(0,8).map(record=>`<div class="result"><strong>${escapeHtml(record.title)}</strong><div class="small record-text">${escapeHtml(record.note)}</div><div class="small muted">${escapeHtml(record.date)}</div></div>`).join(""):`<p class="small muted">${text("No saved records yet.","अभी कोई अभिलेख सहेजा नहीं गया है।")}</p>`;
+}
+function saveNote(){
+  const heading=$("#recTitle")?.value||"";
+  const note=["recNote","genericNote","helpText","voiceText","queryInput"].map(id=>$("#"+id)?.value).find(Boolean)||"";
+  if(!heading.trim()&&!note.trim()){alert(text("Write something before saving.","सहेजने से पहले कुछ लिखें।"));return}
+  const name=heading.trim()?heading:text("Farm note","खेती की टिप्पणी");
+  records.unshift({title:name,note,date:new Date().toLocaleString(text("en-IN","hi-IN"))});
+  saveRecords();
+  if($("#saveStatus")){
+    reportStatus("saveStatus",text(`Saved: ${name}`,`सहेजा गया: ${name}`));
+    showRecords();
+  }else alert(text("Saved on this device.","इस उपकरण पर सहेजा गया।"));
+}
+function showPhoto(){
+  const preview=$("#preview");
+  if(!preview)return;
+  preview.hidden=!photo;
+  if(photo)preview.src=photo.data;else preview.removeAttribute("src");
+  $("#photoName").textContent=photo?`${photo.name} · ${photo.size} ${text("MB","मेगाबाइट")}`:"";
+}
+function showScanStatus(){
+  const messages={
+    missing:text("Choose a crop photo first.","पहले फसल की तस्वीर चुनें।"),
+    invalid:text("Choose an image file.","तस्वीर वाली फ़ाइल चुनें।"),
+    large:text("Choose a photo smaller than 10 MB.","10 मेगाबाइट से छोटी तस्वीर चुनें।"),
+    unreadable:text("Could not open the photo. Try another file.","तस्वीर नहीं खुल सकी। कोई दूसरी फ़ाइल चुनें।"),
+    saved:text("Your symptom report was saved. The photo was not uploaded and no diagnosis was made.","लक्षणों का विवरण सहेजा गया। तस्वीर इस उपकरण से नहीं भेजी गई और रोग की पहचान नहीं की गई।")
+  };
+  reportStatus("scanResult",messages[scanStatus]||"",Boolean(scanStatus&&scanStatus!=="saved"));
+}
+function loadPhoto(file){
+  if(!file)return;
+  if(!file.type.startsWith("image/")){scanStatus="invalid";showScanStatus();return}
+  if(file.size>10*1024*1024){scanStatus="large";showScanStatus();return}
+  const reader=new FileReader(),page=current;
+  reader.onload=()=>{
+    if(current!==page||!$("#preview"))return;
+    photo={data:reader.result,name:file.name,size:(file.size/1024/1024).toFixed(2)};
+    scanStatus="";showPhoto();showScanStatus();
+  };
+  reader.onerror=()=>{if(current===page){scanStatus="unreadable";showScanStatus()}};
+  reader.readAsDataURL(file);
+}
+function prepareScan(){
+  if(!photo){scanStatus="missing";showScanStatus();return}
+  const crop=$("#cropName").value,symptoms=$("#symptoms").value,location=$("#location").value;
+  const note=text(`Crop: ${crop}\nSymptoms: ${symptoms}\nLocation: ${location}\nPhoto: selected (not uploaded; AI service not connected)`,`फसल: ${crop}\nलक्षण: ${symptoms}\nस्थान: ${location}\nतस्वीर: चुनी गई (भेजी नहीं गई; कृत्रिम बुद्धिमत्ता सेवा जुड़ी नहीं है)`);
+  records.unshift({title:text("P FARMY scan request","पी फ़ार्मी जाँच का विवरण"),note,date:new Date().toLocaleString(text("en-IN","hi-IN"))});
+  saveRecords();scanStatus="saved";showScanStatus();
+}
+function startVoice(){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){alert(text("Speech recognition is not available in this browser.","इस ब्राउज़र में आवाज़ पहचानने की सुविधा उपलब्ध नहीं है।"));return}
+  if(voiceSession)return;
+  const session=new Recognition();
+  const error=()=>alert(text("Speech recognition could not start or did not hear you. Check microphone access and try again.","आवाज़ की पहचान शुरू नहीं हुई या आपकी आवाज़ सुनाई नहीं दी। माइक्रोफ़ोन की अनुमति जाँचें और फिर कोशिश करें।"));
+  session.lang=text("en-IN","hi-IN");
+  session.onresult=event=>{if(voiceSession===session&&$("#voiceText"))$("#voiceText").value+=event.results[0][0].transcript};
+  session.onerror=()=>{if(voiceSession===session)error()};
+  session.onend=()=>{if(voiceSession===session)voiceSession=null};
+  voiceSession=session;
+  try{session.start()}catch{voiceSession=null;error()}
+}
+function stopVoice(){if(voiceSession){const session=voiceSession;voiceSession=null;session.abort()}}
+function downloadRecords(){
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:"application/json"}));
+  link.href=url;link.download="farmly-kisan-records.json";link.click();URL.revokeObjectURL(url);
+}
+function bind(id,event,handler){$("#"+id)?.addEventListener(event,handler)}
+function bindPage(){
+  bind("runCalc","click",()=>{try{reportStatus("result",calcResults[current]())}catch(error){reportStatus("result",error.message,true)}});
+  bind("resetCalc","click",()=>{$("#main").querySelectorAll("input").forEach(input=>input.value="");reportStatus("result","")});
+  ["saveRec","saveGeneric","saveHelp","saveVoice","saveQuery"].forEach(id=>bind(id,"click",saveNote));
+  ["photoInput","cameraInput"].forEach(id=>bind(id,"change",event=>loadPhoto(event.currentTarget.files[0])));
+  bind("clearPhoto","click",()=>{photo=null;scanStatus="";$("#photoInput").value="";$("#cameraInput").value="";showPhoto();showScanStatus()});
+  bind("scanBtn","click",prepareScan);
+  bind("startVoice","click",startVoice);
+  bind("exportData","click",downloadRecords);
+  bind("clearData","click",()=>{
+    if(confirm(text("Delete all records stored on this device?","इस उपकरण पर सहेजे गए सभी अभिलेख मिटाएँ?"))){records=[];saveRecords();renderPage("settings")}
+  });
+  showRecords();
+  showPhoto();
+  showScanStatus();
+}
+function togglePanel(id,trigger,style,open){
+  $("#"+id).classList.toggle(style,open);
+  $("#"+trigger).setAttribute("aria-expanded",String(open));
+}
+function closePanels(){
+  togglePanel("moreMenu","dots","open",false);
+  togglePanel("sidebar","navToggle","show",false);
+}
+function navigate(id){
+  stopVoice();closePanels();
+  $("#search").value="";
+  photo=null;scanStatus="";
+  renderPage(id);
+  const heading=$("#main h1");
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function setLanguage(next){
+  if(next===lang)return;
+  const values=Array.from($("#main").querySelectorAll("input:not([type=file]), textarea, select"),input=>[input.id,input.value]);
+  const result=$("#result");
+  const hasResult=result&&!result.classList.contains("hidden");
+  stopVoice();
+  lang=next;localStorage.setItem("fk_language",lang);
+  renderChrome();renderSearch();
+  values.forEach(([id,value])=>{const input=$("#"+id);if(input)input.value=value});
+  if(hasResult)$("#runCalc")?.click();
+}
+document.addEventListener("click",event=>{
+  const page=event.target.closest("[data-page]");
+  if(page){navigate(page.dataset.page);return}
+  const option=event.target.closest("[data-lang]");
+  if(option){setLanguage(option.dataset.lang);return}
+  if(!event.target.closest(".menuwrap"))togglePanel("moreMenu","dots","open",false);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape")return;
+  if($("#moreMenu").classList.contains("open"))$("#dots").focus();
+  else if($("#sidebar").classList.contains("show"))$("#navToggle").focus();
+  closePanels();
+});
+bind("dots","click",()=>togglePanel("moreMenu","dots","open",!$("#moreMenu").classList.contains("open")));
+bind("navToggle","click",()=>togglePanel("sidebar","navToggle","show",!$("#sidebar").classList.contains("show")));
+bind("sidebarBackdrop","click",closePanels);
+bind("search","input",renderSearch);
+renderChrome();
+renderPage("dashboard");
+</script></body></html>
