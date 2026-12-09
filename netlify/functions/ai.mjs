@@ -1,1 +1,1 @@
-const key = process.env.GEMINI_API_KEY;
+const key = "अपनी_GEMINI_API_KEY_यहाँ_डालो";
