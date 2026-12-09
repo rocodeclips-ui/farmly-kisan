@@ -1,44 +1,37 @@
 
 /*
-  FARMly KISAN - P FARMY AI
-  Netlify Serverless Function
-  Gemini Chat + Crop Photo Doctor
+  FARMly KISAN
+  P FARMY AI - Gemini Backend
+  Chat + Crop Doctor + Image Scanner
 */
-
-const GEMINI_API_KEY =
-  process.env.GEMINI_API_KEY || "PASTE_YOUR_GEMINI_API_KEY_HERE";
 
 const MODEL = "gemini-2.5-flash";
 
-const GEMINI_URL =
-  `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-
 const SYSTEM_PROMPT = `
-You are P FARMY AI, the intelligent farming assistant of Farmly Kisan.
+You are P FARMY AI, the official AI farming assistant of Farmly Kisan.
 
-Your responsibilities:
-1. Answer farming and agriculture questions.
-2. Identify crops from uploaded photographs when possible.
-3. Examine visible symptoms of plant diseases and pests.
-4. Explain possible nutrient deficiencies.
-5. Suggest practical prevention and treatment steps.
-6. Explain irrigation, fertilizers, soil, seeds and crop management.
-7. Help farmers in simple Hindi or English.
+Your job:
+1. Answer agriculture questions.
+2. Identify crops from uploaded photographs.
+3. Analyze visible crop disease symptoms.
+4. Detect possible pests and nutrient deficiencies.
+5. Explain causes, prevention and treatment options.
+6. Help with irrigation, fertilizers, soil, seeds and farming.
+7. Support Indian farmers in Hindi and English.
 
-Rules:
-- Reply in the language used by the farmer.
-- Be friendly, clear and practical.
-- Never claim certainty when identifying a disease from a photo.
-- Give likely possibilities and explain uncertainty.
-- Never invent pesticide doses or chemical instructions.
-- Ask for crop name, location and symptoms if necessary.
-- Recommend following the product label and local agriculture expert.
-- If an image is unclear, ask for a clearer photograph.
-- Use headings and numbered steps where helpful.
-- Do not pretend to be a human agricultural expert.
+IMPORTANT RULES:
+- Reply in the user's language.
+- Use simple and understandable language.
+- Analyze only what is visible in photographs.
+- Give possible diagnoses, not guaranteed diagnoses.
+- Mention uncertainty and alternative causes.
+- Never invent pesticide doses.
+- Recommend following product labels and local agricultural guidance.
+- If the photo is unclear, request another photo.
+- Give practical step-by-step advice.
 `;
 
-function jsonResponse(statusCode, data) {
+function send(statusCode, data) {
   return {
     statusCode,
     headers: {
@@ -51,25 +44,24 @@ function jsonResponse(statusCode, data) {
   };
 }
 
-function cleanText(value, maxLength = 10000) {
+function safeString(value, max = 10000) {
   if (typeof value !== "string") return "";
-  return value.trim().slice(0, maxLength);
+  return value.trim().slice(0, max);
 }
 
-function normalizeImage(image) {
-  if (!image || typeof image !== "string") return null;
+function prepareImage(value) {
+  if (!value || typeof value !== "string") return null;
 
   let mimeType = "image/jpeg";
-  let base64 = image;
+  let base64 = value;
 
-  // Accept data:image/jpeg;base64,... format
-  if (image.startsWith("data:")) {
-    const match = image.match(
-      /^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/i
-    );
+  const match = value.match(
+    /^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/i
+  );
 
+  if (value.startsWith("data:")) {
     if (!match) {
-      throw new Error("Image format is not supported.");
+      throw new Error("Unsupported image format. Use JPG, PNG or WEBP.");
     }
 
     mimeType = match[1].toLowerCase();
@@ -83,7 +75,7 @@ function normalizeImage(image) {
   }
 
   if (base64.length > 7 * 1024 * 1024) {
-    throw new Error("Image is too large. Please upload a smaller photo.");
+    throw new Error("Image is too large. Please upload a smaller image.");
   }
 
   return {
@@ -94,18 +86,18 @@ function normalizeImage(image) {
   };
 }
 
-function makeHistory(history) {
+function prepareHistory(history) {
   if (!Array.isArray(history)) return [];
 
-  return history.slice(-10).map((item) => {
+  return history.slice(-8).map(item => {
     const role =
       item?.role === "model" || item?.role === "assistant"
         ? "model"
         : "user";
 
-    const text = cleanText(
+    const text = safeString(
       item?.text || item?.message || item?.content,
-      3000
+      2500
     );
 
     return {
@@ -117,37 +109,35 @@ function makeHistory(history) {
 
 export const handler = async (event) => {
 
-  // CORS preflight
+  // Browser preflight
   if (event.httpMethod === "OPTIONS") {
-    return jsonResponse(200, { success: true });
+    return send(200, { success: true });
   }
 
-  // Health check
+  // Function health check
   if (event.httpMethod === "GET") {
-    return jsonResponse(200, {
+    return send(200, {
       success: true,
       name: "P FARMY AI",
-      status: "Function is running",
+      status: "Online",
       model: MODEL
     });
   }
 
   if (event.httpMethod !== "POST") {
-    return jsonResponse(405, {
+    return send(405, {
       success: false,
-      error: "Only POST requests are allowed."
+      error: "Only POST requests are supported."
     });
   }
 
   try {
+    const apiKey = process.env.GEMINI_API_KEY;
 
-    if (
-      !GEMINI_API_KEY ||
-      GEMINI_API_KEY === "PASTE_YOUR_GEMINI_API_KEY_HERE"
-    ) {
-      return jsonResponse(500, {
+    if (!apiKey) {
+      return send(500, {
         success: false,
-        error: "Gemini API key is not configured."
+        error: "GEMINI_API_KEY is missing in Netlify environment variables."
       });
     }
 
@@ -156,13 +146,13 @@ export const handler = async (event) => {
     try {
       body = JSON.parse(event.body || "{}");
     } catch {
-      return jsonResponse(400, {
+      return send(400, {
         success: false,
         error: "Invalid JSON request."
       });
     }
 
-    const message = cleanText(
+    const message = safeString(
       body.message || body.prompt || body.question,
       10000
     );
@@ -174,38 +164,26 @@ export const handler = async (event) => {
       null;
 
     if (!message && !imageValue) {
-      return jsonResponse(400, {
+      return send(400, {
         success: false,
-        error: "Please enter a message or upload a crop photo."
+        error: "Please enter a question or upload a crop photo."
       });
     }
 
     const parts = [];
 
-    // Add farming instructions
     parts.push({
-      text: SYSTEM_PROMPT
+      text: SYSTEM_PROMPT +
+        "\n\nFarmer's question:\n" +
+        (message || "Please analyze this crop photograph.")
     });
 
-    // Add conversation history
-    const history = makeHistory(body.history);
-
-    // Add the current farmer question
-    if (message) {
-      parts.push({
-        text: "Farmer's question:\n" + message
-      });
-    } else {
-      parts.push({
-        text: "Please examine this crop photograph and explain the visible symptoms."
-      });
-    }
-
-    // Add crop image if supplied
     if (imageValue) {
-      const imagePart = normalizeImage(imageValue);
+      const imagePart = prepareImage(imageValue);
       parts.push(imagePart);
     }
+
+    const history = prepareHistory(body.history);
 
     const contents = [
       ...history,
@@ -215,95 +193,95 @@ export const handler = async (event) => {
       }
     ];
 
-    const requestBody = {
-      contents,
-      generationConfig: {
-        temperature: 0.4,
-        topP: 0.9,
-        maxOutputTokens: 2048
-      }
-    };
-
-    // Call Google Gemini API
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 50000);
 
-    let response;
+    const timer = setTimeout(() => {
+      controller.abort();
+    }, 45000);
+
+    let apiResponse;
 
     try {
-      response = await fetch(GEMINI_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": GEMINI_API_KEY
-        },
-        body: JSON.stringify(requestBody),
-        signal: controller.signal
-      });
+      apiResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            contents,
+            generationConfig: {
+              temperature: 0.4,
+              topP: 0.9,
+              maxOutputTokens: 2048
+            }
+          }),
+          signal: controller.signal
+        }
+      );
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(timer);
     }
 
     let result;
 
     try {
-      result = await response.json();
+      result = await apiResponse.json();
     } catch {
-      return jsonResponse(502, {
+      return send(502, {
         success: false,
-        error: "Gemini returned an invalid response."
+        error: "Invalid response received from Gemini."
       });
     }
 
-    // Handle Gemini errors
-    if (!response.ok) {
-      const apiError =
-        result?.error?.message || "Gemini API request failed.";
+    if (!apiResponse.ok) {
+      console.error("Gemini API error:", result?.error?.message);
 
-      return jsonResponse(response.status, {
+      return send(502, {
         success: false,
-        error: apiError
+        error: result?.error?.message ||
+          "Gemini API request failed."
       });
     }
 
-    const candidates = result?.candidates || [];
+    const candidate = result?.candidates?.[0];
 
-    const reply = candidates
-      .flatMap(candidate => candidate?.content?.parts || [])
-      .map(part => part?.text || "")
+    const reply = (candidate?.content?.parts || [])
+      .map(part => part.text || "")
       .filter(Boolean)
       .join("\n")
       .trim();
 
     if (!reply) {
-      return jsonResponse(502, {
+      return send(502, {
         success: false,
-        error: "P FARMY AI could not generate an answer. Please try again."
+        error: "AI did not return an answer. Please try again."
       });
     }
 
-    return jsonResponse(200, {
+    return send(200, {
       success: true,
       name: "P FARMY AI",
       reply,
-      text: reply
+      text: reply,
+      model: MODEL
     });
 
   } catch (error) {
-
-    console.error("P FARMY AI ERROR:", error);
+    console.error("P FARMY AI function error:", error);
 
     if (error.name === "AbortError") {
-      return jsonResponse(504, {
+      return send(504, {
         success: false,
-        error: "AI response timed out. Please try again."
+        error: "AI request timed out. Please try again."
       });
     }
 
-    return jsonResponse(500, {
+    return send(500, {
       success: false,
-      error: error.message || "Internal server error."
+      error: "Server error: " + (error.message || "Unknown error")
     });
   }
 };
-    
